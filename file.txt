@@ -1,0 +1,90 @@
+09:18:37  ====================================================================
+09:18:37  run        : exp001_baseline   (Notebook defaults: SGD lr=1e-3, no augmentation, no class weights)
+09:18:37  run dir    : /home/apogean/code/cluster_tutorial/demo-project/runs/exp001_baseline_local
+09:18:37  config     : configs/exp001_baseline.yaml
+09:18:37  git        : n/a  branch=None
+09:18:37  slurm job  : n/a  node=AS4T-R9-A
+09:18:37  torch      : 2.10.0+cu128  cuda=12.8
+09:18:37  ====================================================================
+09:18:37  GPU: NVIDIA RTX PRO 4000 Blackwell SFF Edition (capability sm_120)
+09:18:37  data       : ../cholec-tinytools
+09:18:37  splits     : {'train': 1200, 'val': 200, 'test': 599}  num_workers=2 pin_memory=True
+09:18:37  train dist : {'clipper': 246, 'grasper': 417, 'hook': 407, 'scissor': 130}
+09:18:37  model      : toolnet  48,778,980 params
+09:18:37  optimizer  : sgd lr=0.001  amp=False
+09:18:37  training   : 15 epochs, batch size 32
+09:18:37  --------------------------------------------------------------------
+09:18:38  epoch   1/15  train loss 1.2898 acc 0.473 f1 0.286  |  val loss 1.1770 acc 0.650 f1 0.392  (0.6s)
+09:18:38               new best val macro-F1 0.3920 -> best.pt
+09:18:38  epoch   2/15  train loss 1.0216 acc 0.631 f1 0.394  |  val loss 0.8042 acc 0.675 f1 0.477  (0.3s)
+09:18:39               new best val macro-F1 0.4766 -> best.pt
+09:18:39  epoch   3/15  train loss 0.7967 acc 0.690 f1 0.532  |  val loss 0.6505 acc 0.750 f1 0.651  (0.3s)
+09:18:40               new best val macro-F1 0.6511 -> best.pt
+09:18:40  epoch   4/15  train loss 0.6895 acc 0.741 f1 0.629  |  val loss 0.5969 acc 0.780 f1 0.669  (0.3s)
+09:18:41               new best val macro-F1 0.6688 -> best.pt
+09:18:41  epoch   5/15  train loss 0.5832 acc 0.791 f1 0.708  |  val loss 0.5243 acc 0.820 f1 0.763  (0.3s)
+09:18:41               new best val macro-F1 0.7635 -> best.pt
+09:18:42  epoch   6/15  train loss 0.5011 acc 0.836 f1 0.781  |  val loss 0.5038 acc 0.840 f1 0.786  (0.3s)
+09:18:42               new best val macro-F1 0.7856 -> best.pt
+09:18:43  epoch   7/15  train loss 0.5036 acc 0.840 f1 0.785  |  val loss 0.4891 acc 0.825 f1 0.763  (0.3s)
+09:18:43  epoch   8/15  train loss 0.4224 acc 0.862 f1 0.817  |  val loss 0.5080 acc 0.820 f1 0.757  (0.3s)
+09:18:44  epoch   9/15  train loss 0.3823 acc 0.878 f1 0.836  |  val loss 0.4648 acc 0.840 f1 0.772  (0.3s)
+09:18:44  epoch  10/15  train loss 0.3486 acc 0.894 f1 0.862  |  val loss 0.5400 acc 0.815 f1 0.732  (0.3s)
+09:18:45  epoch  11/15  train loss 0.3508 acc 0.892 f1 0.857  |  val loss 0.5646 acc 0.825 f1 0.765  (0.3s)
+09:18:46  epoch  12/15  train loss 0.3005 acc 0.911 f1 0.885  |  val loss 0.5553 acc 0.820 f1 0.765  (0.3s)
+09:18:46  epoch  13/15  train loss 0.2897 acc 0.912 f1 0.886  |  val loss 0.5216 acc 0.825 f1 0.757  (0.3s)
+09:18:47  epoch  14/15  train loss 0.2570 acc 0.916 f1 0.890  |  val loss 0.5671 acc 0.820 f1 0.747  (0.3s)
+09:18:47  epoch  15/15  train loss 0.2474 acc 0.921 f1 0.899  |  val loss 0.5266 acc 0.830 f1 0.761  (0.3s)
+09:18:48  --------------------------------------------------------------------
+09:18:48  TEST       : loss 0.5644  acc 0.8147  macro-F1 0.7588
+09:18:48      class      prec    rec     f1     n
+    clipper    0.684  0.777  0.727   103
+    grasper    0.856  0.876  0.866   210
+    hook       0.906  0.838  0.871   229
+    scissor    0.582  0.561  0.571    57
+09:18:48  done       : /home/apogean/code/cluster_tutorial/demo-project/runs/exp001_baseline_local/metrics.json
+09:18:58  ====================================================================
+09:18:58  run        : exp001_baseline   (Notebook defaults: SGD lr=1e-3, no augmentation, no class weights)
+09:18:58  run dir    : /home/apogean/code/cluster_tutorial/demo-project/runs/exp001_baseline_local
+09:18:58  config     : configs/exp001_baseline.yaml
+09:18:58  git        : n/a  branch=None
+09:18:58  slurm job  : n/a  node=AS4T-R9-A
+09:18:58  torch      : 2.10.0+cu128  cuda=12.8
+09:18:58  ====================================================================
+09:18:58  GPU: NVIDIA RTX PRO 4000 Blackwell SFF Edition (capability sm_120)
+09:18:58  data       : ../cholec-tinytools
+09:18:58  splits     : {'train': 1200, 'val': 200, 'test': 599}  num_workers=2 pin_memory=True
+09:18:58  train dist : {'clipper': 246, 'grasper': 417, 'hook': 407, 'scissor': 130}
+09:18:58  model      : toolnet  48,778,980 params
+09:18:58  optimizer  : sgd lr=0.001  amp=False
+09:18:58  training   : 15 epochs, batch size 32
+09:18:58  --------------------------------------------------------------------
+09:18:59  epoch   1/15  train loss 1.2898 acc 0.473 f1 0.286  |  val loss 1.1770 acc 0.650 f1 0.392  (0.6s)
+09:19:00               new best val macro-F1 0.3920 -> best.pt
+09:19:00  epoch   2/15  train loss 1.0216 acc 0.631 f1 0.394  |  val loss 0.8042 acc 0.675 f1 0.477  (0.3s)
+09:19:00               new best val macro-F1 0.4766 -> best.pt
+09:19:01  epoch   3/15  train loss 0.7967 acc 0.690 f1 0.532  |  val loss 0.6503 acc 0.750 f1 0.651  (0.3s)
+09:19:01               new best val macro-F1 0.6511 -> best.pt
+09:19:02  epoch   4/15  train loss 0.6894 acc 0.741 f1 0.628  |  val loss 0.5970 acc 0.775 f1 0.665  (0.3s)
+09:19:02               new best val macro-F1 0.6650 -> best.pt
+09:19:02  epoch   5/15  train loss 0.5835 acc 0.791 f1 0.707  |  val loss 0.5242 acc 0.820 f1 0.763  (0.3s)
+09:19:03               new best val macro-F1 0.7635 -> best.pt
+09:19:03  epoch   6/15  train loss 0.5012 acc 0.835 f1 0.781  |  val loss 0.5033 acc 0.840 f1 0.786  (0.3s)
+09:19:04               new best val macro-F1 0.7856 -> best.pt
+09:19:04  epoch   7/15  train loss 0.5035 acc 0.838 f1 0.783  |  val loss 0.4885 acc 0.825 f1 0.763  (0.3s)
+09:19:05  epoch   8/15  train loss 0.4226 acc 0.862 f1 0.817  |  val loss 0.5082 acc 0.820 f1 0.757  (0.3s)
+09:19:05  epoch   9/15  train loss 0.3822 acc 0.878 f1 0.836  |  val loss 0.4646 acc 0.840 f1 0.772  (0.3s)
+09:19:06  epoch  10/15  train loss 0.3485 acc 0.894 f1 0.864  |  val loss 0.5389 acc 0.820 f1 0.745  (0.3s)
+09:19:07  epoch  11/15  train loss 0.3507 acc 0.894 f1 0.860  |  val loss 0.5676 acc 0.825 f1 0.765  (0.3s)
+09:19:07  epoch  12/15  train loss 0.3008 acc 0.911 f1 0.885  |  val loss 0.5546 acc 0.820 f1 0.765  (0.3s)
+09:19:08  epoch  13/15  train loss 0.2894 acc 0.912 f1 0.885  |  val loss 0.5210 acc 0.825 f1 0.757  (0.3s)
+09:19:08  epoch  14/15  train loss 0.2578 acc 0.916 f1 0.888  |  val loss 0.5681 acc 0.820 f1 0.748  (0.3s)
+09:19:09  epoch  15/15  train loss 0.2473 acc 0.922 f1 0.899  |  val loss 0.5252 acc 0.830 f1 0.761  (0.3s)
+09:19:09  --------------------------------------------------------------------
+09:19:09  TEST       : loss 0.5639  acc 0.8130  macro-F1 0.7569
+09:19:09      class      prec    rec     f1     n
+    clipper    0.681  0.767  0.721   103
+    grasper    0.856  0.876  0.866   210
+    hook       0.901  0.838  0.869   229
+    scissor    0.582  0.561  0.571    57
+09:19:09  done       : /home/apogean/code/cluster_tutorial/demo-project/runs/exp001_baseline_local/metrics.json

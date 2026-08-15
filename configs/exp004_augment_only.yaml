@@ -1,0 +1,25 @@
+# exp004: the ablation required by exp003, namely augmentation without class
+# weighting.
+#
+# Together, exp001 (neither variable), exp002 (weighting only), exp003 (both),
+# and exp004 (augmentation only) form a two-by-two design. Running all four
+# permits the effect to be attributed rather than inferred. This is the
+# principal argument for configuration files: a two-by-two design consists of
+# four small YAML files rather than four modified copies of train.py.
+
+run:
+  name: exp004_augment_only
+  description: "Augmentation only, without class weights; the ablation for exp003"
+
+data:
+  class_weights: false
+  augment:
+    horizontal_flip: true
+    rotation_degrees: 30
+    color_jitter: 0.2
+
+train:
+  epochs: 15
+  batch_size: 32
+  optimizer: sgd
+  lr: 0.001

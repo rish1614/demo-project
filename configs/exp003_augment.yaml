@@ -1,0 +1,27 @@
+# exp003: does augmentation improve performance, either instead of or in
+# addition to class weighting?
+#
+# Flipping and rotation are the augmentations used in the original notebook.
+# Colour jitter is added because illumination in laparoscopic video varies
+# considerably between recordings.
+#
+# Note that this configuration alters two variables relative to exp001, namely
+# augmentation and class weighting. If it performs well, the contribution of
+# each variable remains unknown. Experiment exp004 provides the ablation.
+
+run:
+  name: exp003_augment
+  description: "exp002 with horizontal flip, 30 degree rotation, and colour jitter"
+
+data:
+  class_weights: true
+  augment:
+    horizontal_flip: true
+    rotation_degrees: 30
+    color_jitter: 0.2
+
+train:
+  epochs: 15
+  batch_size: 32
+  optimizer: sgd
+  lr: 0.001

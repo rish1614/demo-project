@@ -1,0 +1,40 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# base.yaml: every parameter, with a default value that works.
+#
+# Experiment files override only the parameters they change. This file should
+# never be edited in order to run an experiment. Create a new file named
+# configs/expNNN_*.yaml instead. The difference between two experiment files
+# then states exactly what was changed, and nothing else.
+# ─────────────────────────────────────────────────────────────────────────────
+
+run:
+  name: base                    # names the run directory: runs/<name>_<jobid>/
+  description: ""               # one line, reproduced in results.csv
+  output_root: null             # null resolves to <repo>/runs
+
+data:
+  root: null                    # null resolves to $CHOLEC_DATA_ROOT, then ../cholec-tinytools
+  image_size: [86, 128]         # [height, width]; the native size of the dataset
+  num_workers: null             # null derives the value from $SLURM_CPUS_PER_TASK
+  limit_samples: null           # images per split, used by the preliminary check
+  class_weights: false          # inverse-frequency loss weights; scissor has 130 images
+  augment:
+    horizontal_flip: false
+    rotation_degrees: 0
+    color_jitter: 0.0
+
+model:
+  name: toolnet
+  dropout: 0.0
+
+train:
+  epochs: 15
+  batch_size: 32
+  optimizer: sgd                # sgd or adam
+  lr: 0.001
+  momentum: 0.9
+  weight_decay: 0.0
+  seed: 42
+  deterministic: false          # true is reproducible but 10 to 20 per cent slower
+  amp: false                    # mixed precision; advantageous only on V100 and later
+  device: auto                  # auto, cuda, or cpu

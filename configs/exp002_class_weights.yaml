@@ -1,0 +1,24 @@
+# exp002: does inverse-frequency loss weighting improve performance on the
+# scissor class?
+#
+# A single line differs from exp001. That property is what makes this a
+# controlled experiment: the output of
+#   diff configs/exp001_baseline.yaml configs/exp002_class_weights.yaml
+# fits on one screen.
+#
+# The comparison should be made on validation macro-F1 and on per-class scissor
+# recall, rather than on plain accuracy. Weighting typically reduces accuracy
+# slightly while improving performance on the minority class.
+
+run:
+  name: exp002_class_weights
+  description: "exp001 with inverse-frequency class weights in the loss"
+
+data:
+  class_weights: true
+
+train:
+  epochs: 15
+  batch_size: 32
+  optimizer: sgd
+  lr: 0.001

@@ -1,0 +1,23 @@
+# smoke.yaml: one epoch, 64 images per split, and small batches.
+#
+# This is not an experiment. It is the preliminary check, executed under srun,
+# that establishes whether the program runs at all on a given node before a job
+# is committed to the queue. It exercises every part of the program, including
+# data loading, model construction, a training step, evaluation, checkpoint
+# writing, and the metrics output, in well under one minute.
+#
+# As a general rule, nothing should be submitted with sbatch that has not first
+# been checked in this way. The queue wait is the expensive component, and a
+# typing error causes it to be incurred twice.
+
+run:
+  name: smoke
+  description: "Preliminary verification, not a result"
+
+data:
+  limit_samples: 64
+  num_workers: 0                # worker startup is not worthwhile for 64 images
+
+train:
+  epochs: 1
+  batch_size: 8

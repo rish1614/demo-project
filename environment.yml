@@ -1,0 +1,30 @@
+# Conda environment for the tool classifier.
+#
+# On the WSAI cluster, build it INSIDE your project directory (a prefix env),
+# not in your home directory, since /home is capped and shared:
+#
+#   module load conda/base
+#   mamba env create -p /storage/projects/<prof>/<project>/envs/toolcls -f environment.yml
+#   conda activate /storage/projects/<prof>/<project>/envs/toolcls
+#
+# ⚠ Do NOT pin a torch version here. Which build works depends on which node you
+# land on (K80 / 1080Ti / V100 have different compute capabilities, and PyTorch
+# dropped Kepler support at some point). Check `module avail` on the cluster and
+# either load the pytorch module or install the build that matches your node.
+# See the "check, don't guess" recipe in the slides.
+
+name: toolcls
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pyyaml
+  - numpy
+  - pillow
+  # Installed separately so the build matches the node you run on:
+  #   module load pytorch          (preferred, since it matches the hardware)
+  # or, if you must pip install, pick the CUDA build for your node's GPU:
+  #   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+  #
+  # Optional, only needed for scripts/make_montage.py:
+  # - matplotlib

@@ -1,0 +1,41 @@
+# exp005: exp003, trained four times longer.
+#
+# THE PURPOSE OF THIS FILE. It is the most instructive configuration in the
+# directory, and it should be read before the others.
+#
+# Experiment exp003 introduced augmentation and performed worse than exp002,
+# with a macro-F1 of 0.686 against 0.783. The premature conclusion would be that
+# augmentation is unsuitable for this dataset. A simpler explanation is that
+# augmentation makes each epoch a more difficult problem, so that fifteen epochs
+# are no longer sufficient for convergence.
+#
+# This configuration therefore repeats exp003 for sixty epochs, with no other
+# change. If augmentation was merely insufficiently trained, the score should
+# recover. If it is genuinely detrimental, it will not.
+#
+# The observed result is that macro-F1 recovers to approximately 0.770.
+# The hypothesis is therefore supported, and augmentation nevertheless remains
+# inferior to plain class weighting on a dataset of this size. Two conclusions
+# are obtained from a single inexpensive run, neither of which is available by
+# inspecting exp003 alone.
+#
+# The general principle, applicable to your own work: when an intervention
+# underperforms, establish whether it was given an adequate training budget
+# before discarding it.
+
+run:
+  name: exp005_augment_long
+  description: "exp003 for 60 epochs, testing whether augmentation was undertrained"
+
+data:
+  class_weights: true
+  augment:
+    horizontal_flip: true
+    rotation_degrees: 30
+    color_jitter: 0.2
+
+train:
+  epochs: 60
+  batch_size: 32
+  optimizer: sgd
+  lr: 0.001

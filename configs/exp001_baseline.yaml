@@ -1,0 +1,16 @@
+# exp001: the baseline. The configuration of the original notebook, unchanged,
+# so that subsequent experiments have a fixed point of comparison.
+#
+# This experiment deliberately addresses neither the class imbalance nor
+# augmentation. Accuracy is expected to be reasonable and the scissor F1 score
+# poor. That discrepancy is the subject of exp002 and exp003.
+
+run:
+  name: exp001_baseline
+  description: "Notebook defaults: SGD lr=1e-3, no augmentation, no class weights"
+
+train:
+  epochs: 15
+  batch_size: 32
+  optimizer: sgd
+  lr: 0.001

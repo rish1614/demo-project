@@ -1,0 +1,6 @@
+run_name,description,test_acc,test_macro_f1,best_val_macro_f1,scissor_f1,clipper_f1,grasper_f1,hook_f1,epochs,batch_size,lr,optimizer,class_weights,augment,git_commit,git_dirty,slurm_job_id,node,run_dir
+exp005_augment_long,"exp003 for 60 epochs, testing whether augmentation was undertrained",0.8648,0.8114,0.8408,0.6214,0.8128,0.8779,0.9333,60,32,0.001,sgd,True,True,,,local,AS4T-R9-A,exp005_augment_long_local
+exp002_class_weights,exp001 with inverse-frequency class weights in the loss,0.8414,0.7829,0.8127,0.5789,0.767,0.89,0.8955,15,32,0.001,sgd,True,False,,,local,AS4T-R9-A,exp002_class_weights_local
+exp001_baseline,"Notebook defaults: SGD lr=1e-3, no augmentation, no class weights",0.813,0.7569,0.7856,0.5714,0.7215,0.8659,0.8688,15,32,0.001,sgd,False,False,,,local,AS4T-R9-A,exp001_baseline_local
+exp004_augment_only,"Augmentation only, without class weights; the ablation for exp003",0.793,0.7055,0.7399,0.4667,0.6552,0.8333,0.867,15,32,0.001,sgd,False,True,,,local,AS4T-R9-A,exp004_augment_only_local
+exp003_augment,"exp002 with horizontal flip, 30 degree rotation, and colour jitter",0.7646,0.6893,0.7554,0.4286,0.631,0.8329,0.8647,15,32,0.001,sgd,True,True,,,local,AS4T-R9-A,exp003_augment_local
