@@ -238,7 +238,8 @@ def main() -> int:
     # the V100 and later. On the K80 nodes it is at best neutral, so it remains a
     # configuration parameter rather than a default.
     amp_enabled = bool(cfg["train"].get("amp", False)) and device.type == "cuda"
-    scaler = torch.amp.GradScaler("cuda", enabled=amp_enabled) if device.type == "cuda" else None
+    #scaler = torch.amp.GradScaler("cuda", enabled=amp_enabled) if device.type == "cuda" else None
+    scaler = None
     logger.info(f"optimizer  : {opt_name} lr={cfg['train']['lr']}  amp={amp_enabled}")
 
     start_epoch, best_metric = 0, 0.0

@@ -13,14 +13,13 @@
 #SBATCH --job-name=toolcls
 #SBATCH --partition=public
 #SBATCH --gres=gpu:1                # students and interns may hold one GPU at a time
-#SBATCH --constraint=v100           # v100, 1080ti, or k80; omit to accept any GPU
+#SBATCH --constraint=1080ti           # v100, 1080ti, or k80; omit to accept any GPU
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
 #SBATCH --time=02:00:00             # the WSAI limit is two days; request what is required
 #SBATCH --output=logs/%x-%j.out
 #SBATCH --error=logs/%x-%j.err
-#SBATCH --mail-type=END,FAIL        # optional; requires the address below
-##SBATCH --mail-user=you@dsai.iitm.ac.in
+
 
 set -euo pipefail
 mkdir -p logs
